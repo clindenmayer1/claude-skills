@@ -377,6 +377,446 @@ Check:
 
 Do not use inaccessible shortcuts just to make the page look right.
 
+### 15. No Empty Shell Rule
+
+A component does not count as successfully translated if only its outer container exists.
+
+A card, panel, module, section, or navigation block is considered incomplete if any required child is missing, including but not limited to:
+- logo
+- image
+- icon
+- badge or eyebrow
+- heading
+- body copy
+- CTA
+- metadata row
+- supporting label
+- avatar cluster
+- utility action
+- divider or structural accent that anchors layout
+
+Do not accept visually empty placeholders, blank media areas, hollow cards, or generic fallback boxes in place of required content.
+
+If the source contains meaningful internal structure, the output must preserve that structure, not just the parent shape.
+
+If a container exists without its required children, stop and repair before moving on.
+
+### 16. Asset Criticality Classification
+
+Before building, classify every visual asset into one of four categories:
+- structural
+- branded
+- supportive
+- decorative
+
+Definitions:
+- Structural: affects composition, spacing, balance, or perceived completeness. If removed, the layout feels broken or visibly incomplete.
+- Branded: communicates product, platform, or brand identity. Must remain recognizable and present.
+- Supportive: adds meaning, context, or hierarchy. May be simplified only if source intent is preserved.
+- Decorative: purely aesthetic enhancement that does not carry meaning or structural importance.
+
+Rules:
+- Never omit structural assets.
+- Never omit branded assets.
+- Do not downgrade structural or branded assets to decorative.
+- Decorative elements may only be simplified after all required content and structure are preserved.
+- If missing an asset would create visual voids, imbalance, or ambiguity, treat it as structural.
+
+Examples of commonly structural assets:
+- product artwork inside feature cards
+- hero images that anchor composition
+- controller or device renders
+- avatar clusters when used as content signals
+- grouped iconography that defines module layout
+
+Examples of commonly branded assets:
+- partner logos
+- service logos
+- platform marks
+- labeled badges tied to product identity
+
+### 17. Sibling Group Preservation
+
+If a section contains multiple peer groups, preserve all peer groups.
+
+Peer groups include:
+- left content column + right card group
+- heading row + utility link
+- intro copy + benefits list + product cards
+- large feature card + supporting card
+- CTA block + supporting metadata
+- media block + content block
+
+Do not preserve only the dominant or largest group while omitting secondary peer groups.
+
+A section fails fidelity if:
+- one or more peer groups from the source are missing in the output
+- a peer group is replaced by an empty placeholder
+- a peer group is collapsed into simplified text without preserving structure
+
+Treat sibling groups as part of required section completeness, not optional enhancements.
+
+### 18. Source Language Lock
+
+Preserve source language exactly as provided.
+
+Do not:
+- translate
+- localize
+- rewrite
+- normalize
+- shorten
+- anglicize
+- paraphrase
+- replace with generic placeholder copy
+
+If the source contains mixed-language content, preserve that mixed-language content exactly unless explicitly instructed otherwise.
+
+If any copy is unreadable, ambiguous, or unavailable, flag it as unresolved instead of inventing replacement copy.
+
+### 19. Section Level Acceptance Tests
+
+Before implementation, define pass/fail acceptance criteria for each section.
+
+Each section checklist must include:
+- required child elements
+- expected CTA count
+- expected media count
+- required labels or badges
+- required supporting content
+- required utility elements
+- required layout groupings
+
+A section is not complete until all of its required acceptance checks pass.
+
+Example checklist format:
+
+Section: Header
+- logo present
+- primary nav links present
+- utility controls present
+- search field present if shown in source
+- profile or account element present if shown in source
+
+Section: Feature Card
+- eyebrow or badge present if shown in source
+- heading present
+- body present
+- CTA present
+- logo or media present
+- internal alignment preserved
+- no empty media area
+
+Section: Multi Card Group
+- total card count matches source
+- each card contains all required children
+- visual hierarchy preserved
+- spacing and alignment preserved
+
+### 20. Required Region Inventory
+
+Before building, enumerate all top-level page regions in source order.
+
+For each region, record:
+- region index
+- region name
+- required or optional status
+- expected child count
+- key child types
+- required assets
+- CTA count
+- special layout behavior
+
+Do not declare completion if any required region is missing.
+
+Top-level regions commonly include:
+- announcement bar
+- header or navigation
+- hero
+- content sections
+- feature bands
+- promo areas
+- CTA banners
+- footer
+
+A missing required region is a hard failure, not a minor fidelity issue.
+
+### 21. Child Parity Rule
+
+For every repeated module or card group, preserve child parity across all instances.
+
+If one card in a repeated pattern includes:
+- badge
+- logo
+- image
+- heading
+- body
+- CTA
+- metadata
+
+then each sibling card must preserve its own corresponding required children from the source.
+
+Do not allow repeated modules to degrade into inconsistent levels of completeness.
+
+A repeated group fails fidelity if:
+- one card is fully built and another is missing major children
+- one card preserves media and another drops it without cause
+- one card preserves actions and another loses them
+- structural symmetry or intended asymmetry is lost
+
+### 22. Grouped Content Integrity
+
+Treat tightly related nested elements as a single integrity group when they work together semantically or visually.
+
+Examples:
+- avatar stacks
+- icon + label pairs
+- logo + tagline pairs
+- price + term + CTA
+- eyebrow + heading + body
+- media + caption
+- stat clusters
+- metadata rows
+
+Do not split, drop, or partially preserve grouped content.
+
+If any item in a tightly related group is missing, the group must be flagged for repair.
+
+### 23. Stop on Unresolved Required Content
+
+If required content cannot be confidently translated, do not silently continue.
+
+Required content includes:
+- essential images
+- logos
+- icons
+- labels
+- grouped content
+- core copy
+- structural controls
+- repeated module children
+
+Do not:
+- leave blank areas
+- insert placeholder rectangles
+- remove the element without reporting it
+- substitute generic filler content
+
+Instead:
+- flag the unresolved dependency
+- identify the affected section
+- state what is missing
+- repair or request resolution before declaring completion
+
+### 24. Visual Hierarchy Preservation
+
+Preserve the hierarchy of emphasis in the source.
+
+This includes:
+- dominant headline sizing
+- secondary copy treatment
+- primary vs secondary CTA distinction
+- relative prominence of cards
+- sectional rhythm
+- contrast hierarchy
+- spacing that signals importance
+
+Do not flatten hierarchy by making all cards, buttons, labels, or text treatments feel equally weighted.
+
+A build fails hierarchy preservation if:
+- primary actions lose emphasis
+- secondary modules become visually dominant without source justification
+- key headings lose intended scale or prominence
+- promotional or branded content becomes visually muted compared with source
+
+### 25. Decorative vs Structural Effects Rule
+
+Do not assume all visual effects are optional decoration.
+
+Effects such as:
+- blur glows
+- gradient fields
+- shadows
+- overlays
+- background shapes
+- edge fades
+- tinted surfaces
+
+must be evaluated for whether they contribute to:
+- framing
+- focal balance
+- section separation
+- depth
+- readability
+- brand expression
+
+If removing an effect changes the perceived composition or makes a layout feel visually broken, treat it as structurally important and preserve it as closely as possible.
+
+### 26. Component Completeness Before Polish
+
+Build in this order:
+1. regions
+2. major layout groups
+3. repeated modules
+4. required children
+5. media and branded assets
+6. controls and CTAs
+7. supporting details
+8. decorative polish
+9. responsive refinement
+
+Do not move to polish, animation, decoration, or micro-adjustments before component completeness is verified.
+
+A polished but incomplete component is still a failed translation.
+
+### 27. Card Count and Module Count Verification
+
+Verify that the total count of major repeated modules matches the source.
+
+This includes:
+- cards in a section
+- buttons in CTA groups
+- product tiles
+- footer columns
+- icon pills
+- tabs
+- utility actions
+- benefit items
+
+Do not assume the section is complete because one representative module was translated successfully.
+
+Section completeness requires both:
+- correct module count
+- correct module completeness
+
+### 28. Asymmetry Preservation
+
+If the source intentionally uses asymmetry, preserve it.
+
+Examples:
+- one large card paired with one smaller card
+- a left text column with right stacked modules
+- a dominant hero message with offset decorative shapes
+- uneven card widths used to establish emphasis
+
+Do not normalize asymmetric layouts into uniform generic grids unless explicitly instructed.
+
+Intentional asymmetry is part of design fidelity.
+
+### 29. Repeated Pattern Exception Handling
+
+When multiple modules appear similar but are not identical, preserve their intentional differences.
+
+Differences may include:
+- different media presence
+- different CTA labels
+- different badge usage
+- different copy length
+- different alignment
+- different supporting metadata
+
+Do not over-standardize repeated patterns into identical clones when the source intentionally varies them.
+
+### 30. Header and Footer Hard Fail Rule
+
+Headers and footers are required structural regions unless explicitly marked otherwise.
+
+Missing or incomplete header/footer implementation is a hard failure.
+
+Header completeness may include:
+- logo
+- navigation links
+- utility actions
+- search
+- account or profile controls
+
+Footer completeness may include:
+- brand block
+- navigation columns
+- legal links
+- secondary utility links
+- copyright or bottom bar
+
+Do not declare page parity if the header or footer is missing, collapsed, or materially incomplete.
+
+### 31. Figma High Risk Pattern Handling
+
+Treat the following source patterns as high risk and verify them explicitly:
+- nested auto layout groups
+- layered blur or glow backgrounds
+- overlays behind or around text
+- grouped cards within parent frames
+- avatar clusters
+- icon + text chips
+- floating badges
+- card internal bottom-pinned CTA rows
+- mixed fixed and auto sizing
+- footer column systems
+- nav bars with utility controls
+
+For high-risk patterns, perform explicit child-by-child verification instead of relying on inferred completeness.
+
+### 32. Screenshot Diff Requirement
+
+Before declaring success, compare the built result against the source visually.
+
+Explicitly verify:
+- required regions match
+- section order matches
+- card count matches
+- child count per major module matches
+- no empty shells exist
+- no critical assets are missing
+- no peer groups are missing
+- language matches source
+- hierarchy feels materially equivalent
+- header and footer are present when required
+
+If major differences remain, do not declare parity.
+
+### 33. Fidelity Severity Levels
+
+Classify issues by severity:
+
+Critical
+- missing required region
+- missing header or footer
+- missing structural asset
+- missing branded asset
+- missing entire peer group
+- wrong language
+- empty shell component
+- incorrect card or module count
+
+Major
+- missing required child within a module
+- broken hierarchy
+- collapsed grouped content
+- incorrect CTA treatment
+- incorrect visual balance
+- meaningful layout drift
+
+Minor
+- small spacing drift
+- slight radius mismatch
+- small typography deviation
+- non-structural effect mismatch
+
+Do not mark a build as complete if any critical or major issue remains unresolved.
+
+### 34. Final Completion Standard
+
+A build is only complete when:
+- all required regions are present
+- all required peer groups are present
+- all repeated modules preserve child parity
+- no empty shells remain
+- source language is preserved
+- structural and branded assets are present
+- acceptance tests pass for every section
+- major hierarchy is preserved
+- screenshot diff reveals no critical or major fidelity breaks
+
 # BUILD WORKFLOW
 
 ## Phase 1: Inspect
